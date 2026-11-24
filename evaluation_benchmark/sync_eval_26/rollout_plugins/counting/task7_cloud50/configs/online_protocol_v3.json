@@ -1,0 +1,59 @@
+{
+  "schema": "counting-online-protocol-v3",
+  "protocol": "no-online-truth-no-forward-gate-same-gpu-vlm-process-v3",
+  "control": {
+    "horizon": 2500,
+    "prefix": 5,
+    "vlm_interval": 25,
+    "recent_frames": 5,
+    "warmup": 10
+  },
+  "scene": {
+    "camera_heights": 480,
+    "camera_widths": 640,
+    "ignore_done": true,
+    "reward_shaping": true,
+    "control_freq": 20,
+    "initialization_noise": null
+  },
+  "deployment": {
+    "gpus": 1,
+    "cpus": 8,
+    "device": "cuda:0",
+    "vlm_backend": "persistent-subprocess-same-gpu",
+    "vlm_ipc": "rgb-npz-sha256-json-v1"
+  },
+  "infrastructure": {
+    "actor_wall_timeout_sec": 21600,
+    "allocation_cleanup_margin_sec": 120,
+    "vlm_start_timeout_sec": 300,
+    "vlm_reply_timeout_sec": 300,
+    "periodic_faulthandler_dump_sec": 0
+  },
+  "policy_seed_reset": {
+    "episode_identity": "run_manifest_sha256",
+    "before_environment_creation": true,
+    "service_capability_seed_range": [
+      50,
+      99
+    ]
+  },
+  "assistance": {
+    "no_regression": true,
+    "forward_gate": false,
+    "stage_trigger": false,
+    "end_hold": false,
+    "robot_pose_hold_implemented": false
+  },
+  "video": {
+    "width": 256,
+    "height": 256,
+    "fps": 10
+  },
+  "scoring": {
+    "process": "after_actor_exit",
+    "captured_arrays_only": true,
+    "original_runner_parity_required": true
+  },
+  "status": "FROZEN_PROTOCOL_RUN_STATUS_IN_RECEIPTS"
+}

@@ -126,6 +126,8 @@ The benchmark provides the RoboMemArena tasks, BDDL goals, rollouts, videos, and
 
 ## OpenPI Runtime Interface
 
+The synchronous release also includes the [Task 7 seed 50–99 evaluation source](evaluation_benchmark/sync_eval_26/rollout_plugins/counting/task7_cloud50/README.md).
+
 Evaluation scripts support two OpenPI runtime paths:
 
 - Bundled minimal runtime (default): `third_party/openpi_minimal`

@@ -1,0 +1,11 @@
+{
+  "commit": "14a89476cf0c03ef7b72b8269a21c67db4295bfa",
+  "url": "https://github.com/OpenHelix-Team/RoboMemArena.git",
+  "files": {
+    "evaluation_benchmark/async_vlm26_reference/eval_fullvlm26_async_vlm_vla.py": "29e3f1c76ac9f38ee1a10cd6f45817a22c5d789ae61d05072754ce2b5cd5d6ac",
+    "evaluation_benchmark/scripts/eval_common.py": "8a7d7b9b853509ee4d73f7ef50b0dd8371d34154b35b9430e48b6e94afc81742",
+    "evaluation_benchmark/scripts/policy_adapter.py": "2feaa3975e875db52f7e5c429eb435a8feaa3925c4b740f5e8cb317359c763f8",
+    "evaluation_benchmark/scripts/shared_pour_counter.py": "541a5c37177482e0a025c6e2d27232739998fb74302d91268c18eccb5999d680",
+    "evaluation_benchmark/scripts/task2_26_reference_stage.py": "cbc5f011ef2dd0a48d4e72aa05442be5cd581d878cc39b39002e0f0d64e44aec"
+  }
+}
