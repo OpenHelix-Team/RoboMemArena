@@ -68,16 +68,32 @@ def _load_official_stage_module(repo_root: Path, runtime_root: Path) -> ModuleTy
             sys.modules["eval_common"] = previous_eval_common
 
 
+TASK23_V13_COMMIT = "830a31ae7c08fb99f514843275cd264a2bf36f16"
+TASK23_V13_PATH = Path("evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13")
+
+
+def episode_scorer_commit(profile, runtime_commit: str) -> str:
+    if profile.task_id == 23 and profile.prompt_config.get("official_scoring_commit") == TASK23_V13_COMMIT:
+        return TASK23_V13_COMMIT
+    return runtime_commit
+
+
 class OfficialScoringBridge:
     def __init__(
         self,
         repo_root: Path,
         *,
         assets: ExternalAssets | None = None,
+        scorer_commit: str | None = None,
     ) -> None:
         self.repo_root = repo_root.resolve()
         self.assets = assets or load_external_assets()
-        self._stage = _load_official_stage_module(
+        if scorer_commit == TASK23_V13_COMMIT:
+            from .rollout_plugins.microwave.task23_v13.runtime.offline_score import load_official
+
+            self._stage, _ = load_official(self.repo_root / TASK23_V13_PATH / "official")
+        else:
+            self._stage = _load_official_stage_module(
             self.repo_root, self.assets.official_runtime_root
         )
 

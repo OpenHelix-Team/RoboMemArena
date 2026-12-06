@@ -10,7 +10,7 @@ from typing import Iterable
 from .frozen_subprocess import DIAGNOSTIC_ENV_NAMES, DIAGNOSTIC_ENV_PREFIXES, _enabled
 from .assets import load_external_assets
 from .profile_loader import load_profile, verify_profile_assets
-from .scoring_bridge import OfficialScoringBridge
+from .scoring_bridge import OfficialScoringBridge, episode_scorer_commit
 from .upstream_lock import verify_upstream_lock
 
 
@@ -194,7 +194,11 @@ def verify_profiles(
             raise RuntimeError(f"Task{task_id} missing absolute OFFICIAL_RUNTIME_ROOT")
         _verify_official_runtime_root(official_runtime_root)
         weight = _vlm_weight(profile.vlm_checkpoint)
-        stage_names = tuple(bridge.stage_names(task_id))
+        commit = episode_scorer_commit(profile, lock.commit)
+        score_bridge = bridge if commit == lock.commit else OfficialScoringBridge(
+            repo_root, assets=assets, scorer_commit=commit
+        )
+        stage_names = tuple(score_bridge.stage_names(task_id))
         if not stage_names:
             raise RuntimeError(f"Task{task_id} has no official stages")
         if task_id in {20, 21, 23, 24} and any(

@@ -1,0 +1,93 @@
+task_id: 23
+task_name: cream_popcorn_microwave
+status: frozen-success
+plugin_kind: frozen-subprocess
+plugin_entrypoint: ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/release_entry.py
+bddl_path: ${ASSET_OFFICIAL_RUNTIME_ROOT}/bddl/23_cream_popcorn_microwave.bddl
+vla_checkpoint: ${ASSET_VLA_CHECKPOINT}
+vlm_checkpoint: ${ASSET_VLM_CHECKPOINT}
+norm_path: ${ASSET_NORM_PATH}
+norm_sha256: ${ASSET_NORM_SHA256}
+seed: 50
+seed_mode: increment
+replan_steps: 5
+max_steps: 2000
+runtime_topology:
+  allocation_gpus: 3
+  vla_visible_index: 0
+  vlm_visible_index: 1
+runtime_env:
+  SOURCE_COMMAND_JSON: '["python3", "${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/release_entry.py"]'
+  SOURCE_CWD: ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13
+  OFFICIAL_RUNTIME_ROOT: ${ASSET_OFFICIAL_RUNTIME_ROOT}
+prompt_config:
+  source: vlm
+  oracle_prompt_injection: false
+  rollout_family: task23_visual_context_v13
+  official_scoring_commit: 830a31ae7c08fb99f514843275cd264a2bf36f16
+source_paths:
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/campaign.json
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/experiment.sha256
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/isolation/renderer3.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/locks/official_830a31a_v1.json
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/official/evaluation_benchmark/async_vlm26_reference/eval_fullvlm26_async_vlm_vla.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/official/evaluation_benchmark/scripts/eval_common.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/official/evaluation_benchmark/scripts/policy_adapter.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/official/evaluation_benchmark/scripts/shared_pour_counter.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/official/evaluation_benchmark/scripts/task2_26_reference_stage.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/pilot-launch.sh
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/release_entry.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/run_isolated3.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/demo_tracking.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/door_registration.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/door_rgb.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/guard.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/offline_score.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/online_bindings.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/online_control.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/progress_memory.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/snapshot_record.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/task23_actor.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/task23_score.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/score_closed.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/serve_policy_custom_repo.py
+- ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/weights.json
+source_hashes:
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/campaign.json: 366a5fe35625b7c79c668cc3d937e5270b91fae2dab7854743ee0f55e46aff45
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/experiment.sha256: 41cfdca418070243c773cbd66afb7d5f6782b96fd451125b2217ecc5c05daa51
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/isolation/renderer3.py: 64addd9277550c7a8b5edebc27ff6aa70324936a464e82adec4859d3bd967eb0
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/locks/official_830a31a_v1.json: bba02ff2badd4ebbf069e899455612359598ebb99d41e728adc38d83631663b6
+  ? ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/official/evaluation_benchmark/async_vlm26_reference/eval_fullvlm26_async_vlm_vla.py
+  : 29e3f1c76ac9f38ee1a10cd6f45817a22c5d789ae61d05072754ce2b5cd5d6ac
+  ? ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/official/evaluation_benchmark/scripts/eval_common.py
+  : 75d1b463940c5996232664d95bf25db51bcb2fcace4964a8a6e084ee857ba00f
+  ? ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/official/evaluation_benchmark/scripts/policy_adapter.py
+  : 2feaa3975e875db52f7e5c429eb435a8feaa3925c4b740f5e8cb317359c763f8
+  ? ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/official/evaluation_benchmark/scripts/shared_pour_counter.py
+  : 541a5c37177482e0a025c6e2d27232739998fb74302d91268c18eccb5999d680
+  ? ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/official/evaluation_benchmark/scripts/task2_26_reference_stage.py
+  : a0dc713852a65c0d878efc857ed028e58003b27eb677ff1a465f251a1da29db0
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/pilot-launch.sh: dc93758965d4ec7fc6fd6dfee7dc68898dd26e7a8f9e5d727538fa61c2420138
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/release_entry.py: ed2fdad66abe39da758706692a999f43c5d006759f1b1dd951f7227090e189e7
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/run_isolated3.py: 0a8c94a88603166a08c069180a75eaa3554c067d281a998a3300a3a7fb1f1e61
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/demo_tracking.py: 938435ac5b11eadd704749a7af66eeb2852d6e7bdc4f81b2dc297f747319dfd0
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/door_registration.py: a6f1023b46df5ed00fe7e1be14563ca5453545b83d68c1c753d3caa68ee0adb7
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/door_rgb.py: 2a6ee87d2dc9fac932622ad2f4d57134e52183dc4b13f1d94381b8863b50fc92
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/guard.py: a388ad4ce48adc57404863eae62c994ab4b395f145ad60764b7d7c1ce71126de
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/offline_score.py: 90936654bfa95bb06fcb58154d423f0025af335ed64aba37302a33cc75da0cb5
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/online_bindings.py: d17498e60590e0646b7514f13aaeafe535e4c07b89703a4016dcaceaef394d6b
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/online_control.py: ab63e65027b22cb3148e094f53109b94a4b3558c7e72fda232f71a9a026ad95b
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/progress_memory.py: 9d8ab6d0580b5eb30e762ebb8107ec2361e595fe95f69191099b2908e3b40130
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/snapshot_record.py: 90283c8d32c3af3cdeae659ad8249a05a0c5c95bcd418cdd31f8f38a5c2e782a
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/task23_actor.py: cf504613748f2b623d9064d6b973e0bffae5cb6d85a079a5547b63c047b3583e
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/runtime/task23_score.py: a48fe075dea937a1c8cb603ff297d5835b2fc89844cbbe5599fa6cce689ffcf6
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/score_closed.py: bda068b08bcd486cc8728a89c6fe95c9ceb7036ea1b366693752a1bee1bbafa0
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/serve_policy_custom_repo.py: dd72bd023a1efb974abf0c573d812a003fbfd3f3e0224a8561b390a1b71b3cc4
+  ${SYNC26_ROOT}/evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/weights.json: 26f44435716448ff7f148455b8b282721a083fb4e631483a3f1b9d34319ebe80
+hf_assets:
+  vla_repo: huashuolei/PrediMem-SyncEval26
+  vla_revision: a6c7977cde369ba252d38dfbf78f4ea1d607c920
+  vlm_repo: huashuolei/PrediMem-SyncEval26
+  vlm_revision: release/task23-v13
+  vlm_subfolder: vlm/task23
+  vla_subfolder: vla_35999

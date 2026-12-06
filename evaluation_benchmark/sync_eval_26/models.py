@@ -20,8 +20,8 @@ class RuntimeTopology:
     vlm_visible_index: int
 
     def __post_init__(self) -> None:
-        if self.allocation_gpus not in {1, 2}:
-            raise ProfileError("allocation_gpus must be 1 or 2")
+        if self.allocation_gpus not in {1, 2, 3}:
+            raise ProfileError("allocation_gpus must be 1, 2 or 3")
         for name, index in (
             ("vla_visible_index", self.vla_visible_index),
             ("vlm_visible_index", self.vlm_visible_index),

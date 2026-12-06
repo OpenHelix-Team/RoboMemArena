@@ -126,6 +126,8 @@ The benchmark provides the RoboMemArena tasks, BDDL goals, rollouts, videos, and
 
 ## OpenPI Runtime Interface
 
+The [Task 23 v13 synchronous rollout](evaluation_benchmark/sync_eval_26/rollout_plugins/microwave/task23_v13/README.md) includes its demonstration tracker, post-seal scorer and paired results for seeds 50–99.
+
 The synchronous release also includes the [Task 7 seed 50–99 evaluation source](evaluation_benchmark/sync_eval_26/rollout_plugins/counting/task7_cloud50/README.md).
 
 Evaluation scripts support two OpenPI runtime paths:

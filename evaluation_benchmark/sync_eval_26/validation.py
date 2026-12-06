@@ -8,7 +8,7 @@ from pathlib import Path
 from .aggregate import EpisodeRecord, load_official_episode
 from .assets import load_external_assets
 from .profile_loader import file_sha256, load_profile, verify_profile_assets
-from .scoring_bridge import OfficialScoringBridge
+from .scoring_bridge import OfficialScoringBridge, episode_scorer_commit
 from .upstream_lock import verify_upstream_lock
 
 
@@ -61,6 +61,7 @@ def validate_episode(
                 False,
                 f"profile_assets_invalid:{type(exc).__name__}",
             )
+        commit = episode_scorer_commit(profile, lock.commit)
         episode_dir = episode_dir.resolve()
         episode_index = int(episode_dir.name.removeprefix("ep"))
         expected_seed = (
@@ -81,7 +82,7 @@ def validate_episode(
             "vlm_checkpoint": str(profile.vlm_checkpoint),
             "norm_path": str(profile.norm_path),
             "norm_sha256": profile.norm_sha256,
-            "scorer_commit": lock.commit,
+            "scorer_commit": commit,
         }
         for key, value in expected.items():
             if manifest.get(key) != value:
@@ -133,8 +134,8 @@ def validate_episode(
             )
         record = load_official_episode(
             official_path,
-            OfficialScoringBridge(repo_root, assets=assets),
-            expected_commit=lock.commit,
+            OfficialScoringBridge(repo_root, assets=assets, scorer_commit=commit),
+            expected_commit=commit,
         )
         if (
             record.task_id != profile.task_id
